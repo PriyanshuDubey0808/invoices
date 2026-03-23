@@ -1,0 +1,21 @@
+package com.example.invoice.dto.request;
+
+import jakarta.validation.constraints.NotEmpty;
+import jakarta.validation.constraints.NotNull;
+import lombok.*;
+
+import java.util.List;
+
+@Getter
+@Setter
+@Builder
+@NoArgsConstructor
+@AllArgsConstructor
+public class InvoiceRequestDto {
+
+@NotNull(message = "Customer ID is required")
+private Long customerId;
+
+@NotEmpty(message = "Invoice must contain at least one item")
+private List<InvoiceItemRequestDto> items;
+}
